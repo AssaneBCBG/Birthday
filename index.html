@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Joyeux Anniversaire Grace 🎂</title>
+
+<style>
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+  color: white;
+  overflow: hidden;
+}
+
+/* Texte */
+.container {
+  margin-top: 30px;
+}
+
+h1 {
+  font-size: 2.5em;
+  animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 0 10px white; }
+  to { text-shadow: 0 0 25px red; }
+}
+
+/* Gâteau */
+.cake {
+  position: relative;
+  margin: 60px auto;
+  width: 220px;
+  cursor: pointer;
+}
+
+/* Base */
+.base {
+  width: 220px;
+  height: 80px;
+  background: #ff69b4;
+  border-radius: 15px;
+  position: relative;
+  transition: 1s;
+}
+
+/* Glaçage */
+.icing {
+  position: absolute;
+  top: -20px;
+  width: 220px;
+  height: 40px;
+  background: white;
+  border-radius: 20px;
+}
+
+/* Bougies */
+.candle {
+  width: 8px;
+  height: 35px;
+  background: yellow;
+  position: absolute;
+  top: -55px;
+}
+
+.c1 { left: 50px; }
+.c2 { left: 100px; }
+.c3 { left: 150px; }
+
+.flame {
+  width: 10px;
+  height: 10px;
+  background: orange;
+  border-radius: 50%;
+  position: absolute;
+  top: -10px;
+  animation: flicker 0.5s infinite alternate;
+}
+
+@keyframes flicker {
+  from { transform: scale(1);}
+  to { transform: scale(1.4);}
+}
+
+/* Message caché */
+.hidden-message {
+  opacity: 0;
+  margin-top: 20px;
+  font-size: 1.4em;
+  transition: 1s;
+}
+
+/* Explosion */
+.firework {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: white;
+  border-radius: 50%;
+  animation: explode 1s forwards;
+}
+
+@keyframes explode {
+  from { transform: scale(1); opacity:1;}
+  to { transform: scale(20); opacity:0;}
+}
+
+/* Cœurs */
+.heart {
+  position: absolute;
+  bottom: -50px;
+  font-size: 20px;
+  animation: floatUp linear infinite;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity:1;}
+  100% { transform: translateY(-100vh); opacity:0;}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🎉 Joyeux Anniversaire 🎉</h1>
+  <h2>Akotionga Grace 💖</h2>
+  <p>Clique sur le gâteau 🎂</p>
+</div>
+
+<!-- Gâteau -->
+<div class="cake" onclick="cutCake()">
+  <div class="base" id="cakeBase">
+    <div class="icing"></div>
+
+    <div class="candle c1"><div class="flame"></div></div>
+    <div class="candle c2"><div class="flame"></div></div>
+    <div class="candle c3"><div class="flame"></div></div>
+  </div>
+</div>
+
+<div class="hidden-message" id="message">
+💖 Grace, tu es une personne exceptionnelle ✨  
+Que ta vie soit remplie de bonheur, d’amour et de réussite 🌟  
+Je te souhaite le meilleur 🎂💕
+</div>
+
+<script>
+
+// Action quand elle clique
+function cutCake() {
+  // Éteindre bougies
+  document.querySelectorAll('.flame').forEach(f => f.style.display="none");
+
+  // Couper gâteau
+  document.getElementById("cakeBase").style.transform = "scaleX(0.7) rotate(10deg)";
+
+  // Afficher message
+  document.getElementById("message").style.opacity = "1";
+
+  // Explosion
+  for(let i=0;i<20;i++){
+    createFirework();
+  }
+}
+
+// Feux d’artifice
+function createFirework() {
+  const f = document.createElement("div");
+  f.classList.add("firework");
+
+  f.style.left = Math.random()*100+"vw";
+  f.style.top = Math.random()*100+"vh";
+
+  document.body.appendChild(f);
+
+  setTimeout(()=>f.remove(),1000);
+}
+
+// Cœurs
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "💖";
+
+  heart.style.left = Math.random()*100+"vw";
+  heart.style.animationDuration = (Math.random()*3+2)+"s";
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>heart.remove(),5000);
+}
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
